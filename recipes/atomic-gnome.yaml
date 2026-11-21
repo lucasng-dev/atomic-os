@@ -23,8 +23,12 @@ modules:
     install:
       allow-erasing: true
       packages:
-        # base
+        # groups
+        - "@c-development"
+        - "@container-management"
+        - "@development-tools"
         - "@virtualization"
+        # base
         - adw-gtk3-theme
         - bat
         - bc
@@ -118,10 +122,12 @@ modules:
         - distrobox
         - docker
         - docker-compose
+        - flatpak-spawn
         - helm
         - kubernetes-client
         - podman
         - podman-compose
+        - podman-tui
         - socat
         # vcs
         - git
@@ -129,20 +135,6 @@ modules:
         - git-extras
         - git-filter-repo
         - git-lfs
-        # development
-        - autoconf
-        - automake
-        - bison
-        - cmake
-        - gcc
-        - gcc-c++
-        - just
-        - m4
-        - make
-        - meson
-        - ninja
-        - patch
-        - texinfo
         # apps
         - dconf-editor
         - file-roller
@@ -194,6 +186,7 @@ modules:
         - 1password.repo
         - brave-browser.repo
         - google-chrome.repo
+        - insync.repo
         - tailscale.repo
         - vscode.repo
     install:
@@ -205,6 +198,8 @@ modules:
         # https://github.com/coreos/chunkah/issues/189
         - https://dl.google.com/linux/chrome/rpm/stable/x86_64/google-chrome-stable-157.0.8103.38-1.x86_64.rpm
         #- google-chrome-stable
+        - insync
+        - insync-nautilus
         - tailscale
 
   - type: script

@@ -4,11 +4,6 @@ set -eux -o pipefail
 # install docker-sbx - https://github.com/docker/sbx-releases/issues/84
 dnf install -y https://github.com/docker/sbx-releases/releases/latest/download/DockerSandboxes-linux-amd64-rockylinux8.rpm
 
-# install insync
-dnf install -y \
-	'https://dl.insynchq.com/linux/desktop/fedora/44' `#TODO: restore $(rpm -E %fedora)` \
-	'https://dl.insynchq.com/linux/nautilus/rpm'
-
 # install canon printer drivers: https://tw.canon/en/support/0101230101
 curl -fsSL -o canon.tar.gz https://gdlp01.c-wss.com/gds/1/0100012301/02/cnijfilter2-6.80-1-rpm.tar.gz
 echo '55d807ef696053a3ae4f5bb7dd99d063d240bb13c95081806ed5ea3e81464876 canon.tar.gz' | sha256sum -c -
@@ -44,6 +39,3 @@ tee /usr/lib/sysusers.d/1password.conf <<-'EOF'
 	g onepassword-cli 1791
 	g onepassword-mcp 1792
 EOF
-
-# extra symlinks
-ln -vsrT /usr/bin/bison /usr/bin/yacc
