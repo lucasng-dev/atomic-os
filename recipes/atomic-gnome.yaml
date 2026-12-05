@@ -26,7 +26,6 @@ modules:
         # groups
         - "@c-development"
         - "@container-management"
-        - "@development-tools"
         - "@virtualization"
         # base
         - adw-gtk3-theme
@@ -164,6 +163,7 @@ modules:
         - terra.repo
     install:
       allow-erasing: true
+      skip-broken: true
       packages:
         # base
         - micro-default-editor
